@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadowaudit"
+version = "1.0.0"
+description = "A deterministic, non-executing safety gate for agent-proposed commands"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.115,<1.0", "uvicorn[standard]>=0.30,<1.0"]
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[project.scripts]
+shadowaudit = "shadowaudit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shadowaudit*"]
+
+[tool.setuptools.package-data]
+shadowaudit = ["public/*", "public/assets/*"]
