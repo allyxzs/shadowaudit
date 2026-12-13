@@ -88,7 +88,7 @@ A CLI analisa o texto e encerra com código de saída: `0` para allow, `2` para 
 
 ```bash
 shadowaudit check --workspace ./meu-projeto -- git status --short
-shadowaudit check --json -- rm -rf $HOME
+shadowaudit check --json -- rm -rf '$HOME'
 printf '%s' 'terraform destroy -auto-approve' | shadowaudit check --stdin --json
 ```
 
@@ -125,10 +125,10 @@ Após revisar o plano fora do ShadowAudit, calcule o seu SHA-256 e solicite um r
 curl -s http://127.0.0.1:8787/api/v1/audits/ID_DA_AUDITORIA/release \
   -H 'Authorization: Bearer seu-token' \
   -H 'Content-Type: application/json' \
-  -d '{"reviewer":"Nome do revisor","confirmation":"RELEASE ID_DA_AUDITORIA","evidence_sha256":"HASH_SHA256_DO_PLANO"}'
+  -d '{"reviewer":"Nome do revisor","confirmation":"RELEASE A1B2C3D4","evidence_sha256":"HASH_SHA256_DO_PLANO"}'
 ```
 
-A confirmação precisa ser exatamente `RELEASE ` + os oito primeiros caracteres do ID em maiúsculas. Para veredito `review`, `evidence_sha256` deve ter 64 dígitos hexadecimais. O servidor registra o hash informado, sem abrir ou verificar o plano.
+No exemplo, substitua `A1B2C3D4` pelos oito primeiros caracteres do ID da auditoria, em maiúsculas. A confirmação precisa ser exatamente `RELEASE ` + esse trecho. Para veredito `review`, `evidence_sha256` deve ter 64 dígitos hexadecimais. O servidor registra o hash informado, sem abrir ou verificar o plano.
 
 Antes da integração executar qualquer coisa, valide e consuma o recibo com o mesmo texto de comando:
 
