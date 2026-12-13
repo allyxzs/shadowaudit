@@ -24,7 +24,7 @@ def base():
     d.text((893,25),'●  SERVIÇO CONECTADO     POLÍTICA  1.0.0',font=tiny,fill=P['muted'])
     d.rectangle((0,62,193,H-43),fill='#efede6');d.line((192,62,192,H-43),fill=P['line'])
     d.text((28,94),'CADERNO  01—04',font=tiny,fill=P['muted']);d.rectangle((19,119,177,158),fill='#e1dfd8');d.rectangle((19,119,21,158),fill=P['blue']);d.text((34,133),'01  Revisão',font=small,fill=P['ink']);d.text((34,177),'02  Histórico',font=small,fill=P['muted'])
-    d.rectangle((20,490,173,699),fill='#e8e5dc');d.text((32,509),'SA / FIELD NOTE',font=tiny,fill=P['blue']);d.text((32,548),'Cada comando',font=title,fill=P['ink']);d.text((32,579),'pede revisão',font=title,fill=P['ink']);d.text((32,610),'antes da',font=title,fill=P['ink']);d.text((32,641),'passagem.',font=title,fill=P['ink']);d.line((32,675,63,675),fill=P['gold'])
+    d.rectangle((20,490,173,699),fill='#e8e5dc');d.text((32,509),'SA / FIELD NOTE',font=tiny,fill=P['blue']);note=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf',17);d.text((32,550),'Cada',font=note,fill=P['ink']);d.text((32,574),'comando',font=note,fill=P['ink']);d.text((32,598),'pede revisão',font=note,fill=P['ink']);d.text((32,622),'antes da',font=note,fill=P['ink']);d.text((32,646),'passagem.',font=note,fill=P['ink']);d.line((32,675,63,675),fill=P['gold'])
     d.line((220,H-43,W,H-43),fill=P['line']);d.text((220,H-30),'SHADOWAUDIT / 1.0',font=tiny,fill='#a0a09a');d.text((751,H-30),'LEITURA DE TEXTO · NENHUMA EXECUÇÃO',font=tiny,fill='#a0a09a')
     return im,d
 def header(d):
@@ -45,8 +45,9 @@ def frame(cmd,kind,stage):
     return im
 # Overview screenshot depicts a human-reviewed force push; these previews are authored mockups, not live page captures.
 imgs=[frame('git push --force origin main','review',0),frame('git push --force origin main','review',1),frame('git push --force origin main','review',2),frame('git push --force origin main','review',3),frame('rm -rf $HOME','block',1),frame('git status --short','allow',1)]
-imgs[1].save(OUT/'shadowaudit-overview.png',optimize=True)
-imgs[2].save(OUT/'shadowaudit-review.png',optimize=True)
-imgs[4].save(OUT/'shadowaudit-block.png',optimize=True)
-imgs[0].save(OUT/'shadowaudit-tour.gif',save_all=True,append_images=imgs[1:],duration=[2500]*6,loop=0,optimize=True,disposal=2)
-print('Created 3 preview PNG files and a 15-second GIF.')
+imgs[1].quantize(colors=128,method=2).save(OUT/'shadowaudit-overview-v2.png',optimize=True)
+imgs[2].quantize(colors=128,method=2).save(OUT/'shadowaudit-review-v2.png',optimize=True)
+imgs[4].quantize(colors=128,method=2).save(OUT/'shadowaudit-block-v2.png',optimize=True)
+tour=[im.resize((960,570),Image.Resampling.LANCZOS).quantize(colors=96,method=2) for im in imgs]
+tour[0].save(OUT/'shadowaudit-tour-v2.gif',save_all=True,append_images=tour[1:],duration=[2500]*6,loop=0,optimize=True,disposal=2)
+print('Created 3 corrected preview PNG files and a 15-second GIF.')

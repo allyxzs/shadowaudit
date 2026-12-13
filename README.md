@@ -14,18 +14,18 @@
 
 > **Demo de 15 segundos:** esta sequência ilustrada percorre inspeção, decisão humana, recibo e bloqueio. São telas de demonstração desenhadas para o projeto; a captura real pode variar conforme a instalação.
 
-![Tour de 15 segundos do fluxo de revisão do ShadowAudit](docs/previews/shadowaudit-tour.gif)
+![Tour de 15 segundos do fluxo de revisão do ShadowAudit](docs/previews/shadowaudit-tour-v2.gif)
 
 ShadowAudit recebe um comando proposto por um agente, compara o texto com uma política determinística, registra hashes e exige uma decisão humana antes de emitir um recibo temporário. Ele **nunca inicia o shell, executa o comando, cria um container ou acessa os arquivos do workspace**.
 
 ## Visão do produto
 
-A interface foi pensada como uma mesa de revisão editorial: papel quente, azul de arquivo, marcas em coral e anotações legíveis. Sem brilho, gradientes ou painéis genéricos. A sequência visual destaca a decisão e as limitações, em vez de esconder detalhes num terminal.
+A interface foi pensada como uma mesa de revisão editorial. A nota lateral agora respeita os limites do cartão, com quebras naturais de linha. As capturas e o GIF abaixo mostram a correção. A composição usa papel quente, azul de arquivo, marcas em coral e anotações legíveis, sem brilho, gradientes ou painéis genéricos. A sequência visual destaca a decisão e as limitações, em vez de esconder detalhes num terminal.
 
 | Mesa de inspeção | Regra de bloqueio |
 | --- | --- |
-| ![Interface de revisão com comando e veredito](docs/previews/shadowaudit-overview.png) | ![Exemplo de comando bloqueado](docs/previews/shadowaudit-block.png) |
-| [Abrir captura de revisão](docs/previews/shadowaudit-review.png) | Root/home recursive delete fica bloqueado pela política padrão. |
+| ![Interface de revisão com comando e veredito](docs/previews/shadowaudit-overview-v2.png) | ![Exemplo de comando bloqueado](docs/previews/shadowaudit-block-v2.png) |
+| [Abrir captura de revisão](docs/previews/shadowaudit-review-v2.png) | Root/home recursive delete fica bloqueado pela política padrão. |
 
 ## O que entrega
 
